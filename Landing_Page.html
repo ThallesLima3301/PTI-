@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marcenaria Sob Medida | Mogri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --brand: #22c55e;
+      --brand-2: #16a34a;
+      --border: #1f2937;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1222, #0f172a);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    .section { padding: 72px 0; border-top: 1px solid var(--border); }
+
+    .btn { background: var(--brand); color: #0b1222; border: 0; padding: 12px 18px; border-radius: 999px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: transform .08s ease, filter .2s ease; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: translateY(1px); }
+    .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--brand); }
+
+    .badge { display: inline-block; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 12px; }
+
+    .header { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(15,23,42,.65); border-bottom: 1px solid var(--border); z-index: 50; }
+    .header .bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav a { padding: 8px 12px; border-radius: 10px; }
+    .nav a:hover { background: rgba(255,255,255,.06); }
+    .logo { font-weight: 700; letter-spacing: .2px; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 12px; top: 12px; background: #fff; color: #000; padding: 8px 12px; border-radius: 8px; }
+
+    .hero { display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .hero .copy { flex: 1 1 420px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 10px 0 14px; }
+    .hero p { color: var(--muted); margin: 0 0 20px; }
+    .hero .media { flex: 1 1 360px; min-width: 320px; }
+
+    .mock { border: 1px solid var(--border); background: radial-gradient(110% 140% at 0% 0%, #0b1222 0, #0f172a 38%, #0c1325 100%); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+    .mock .wood { height: 220px; border-radius: 12px; background:
+      repeating-linear-gradient(90deg, #9a7b4f, #9a7b4f 18px, #8c6d44 18px, #8c6d44 36px);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 0 24px rgba(0,0,0,.35);
+    }
+
+    .kpis { display: flex; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+    .kpi { flex: 1 1 160px; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: left; background: rgba(255,255,255,.02); }
+    .kpi .num { font-size: 22px; font-weight: 700; }
+
+    .grid { display: flex; flex-wrap: wrap; gap: 18px; }
+    .card { flex: 1 1 260px; border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: rgba(255,255,255,.02); box-shadow: var(--shadow); }
+    .card h3 { margin: 4px 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 0; }
+    .list li { display: flex; align-items: flex-start; gap: 10px; }
+    .list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); margin-top: 8px; flex: 0 0 auto; }
+
+    .gallery { display: flex; flex-wrap: wrap; gap: 12px; }
+    .gallery .shot { flex: 1 1 220px; min-height: 140px; border-radius: 12px; border: 1px solid var(--border); background: linear-gradient(135deg, #2a2f45, #1e243b); position: relative; overflow: hidden; }
+    .gallery .shot::after { content: "Projeto"; position: absolute; left: 10px; bottom: 10px; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.08); font-size: 12px; color: var(--muted); }
+
+    .testimonials { display: flex; flex-wrap: wrap; gap: 18px; }
+    .quote { flex: 1 1 260px; border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: rgba(255,255,255,.02); }
+    .quote p { margin: 0; color: var(--text); }
+    .quote .who { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+    .form { display: flex; gap: 28px; align-items: stretch; flex-wrap: wrap; }
+    .form .copy { flex: 1 1 320px; }
+    .form form { flex: 1 1 380px; border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: rgba(255,255,255,.02); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    input, select, textarea { background: #0b1222; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    label small { color: var(--muted); }
+    .form button { width: 100%; }
+
+    .faq { display: flex; flex-direction: column; gap: 10px; }
+    .faq details { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: rgba(255,255,255,.02); }
+
+    .cta { text-align: center; }
+
+    footer { padding: 32px 0 48px; color: var(--muted); border-top: 1px solid var(--border); }
+    footer .foot { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+    @media (max-width: 720px) {
+      .header .bar { padding: 10px 0; }
+      .nav { gap: 8px; }
+    }
+
+    html { scroll-behavior: smooth; }
+    :focus-visible { outline: 2px dashed var(--brand); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" aria-label="Cabeçalho principal">
+    <div class="container bar">
+      <div class="logo">Marcenaria<span style="color:var(--brand)">Pro</span></div>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato" class="btn">Orçar agora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section" id="hero">
+      <div class="container hero">
+        <div class="copy">
+          <span class="badge">Autônomo — Marcenaria sob medida</span>
+          <h1>Móveis sob medida com acabamento profissional.</h1>
+          <p>Projetos de marcenaria para cozinha, quarto, home office e lojas. Atendimento rápido na Grande São Paulo, com prazos e orçamento claros.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="#contato" class="btn">Solicitar orçamento</a>
+            <a href="#portfolio" class="btn outline">Ver portfólio</a>
+          </div>
+          <div class="kpis" aria-label="Indicadores de confiança">
+            <div class="kpi"><div class="num">+120</div><div>Projetos entregues</div></div>
+            <div class="kpi"><div class="num">4,9/5</div><div>Avaliação média</div></div>
+            <div class="kpi"><div class="num">7 dias</div><div>para orçamento</div></div>
+          </div>
+        </div>
+        <div class="media">
+          <div class="mock" role="img" aria-label="Mockup de móvel planejado">
+            <div class="wood"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="container">
+        <h2>Sobre a empresa</h2>
+        <p class="muted">Sou João Carvalho, marceneiro autônomo com 10 anos de experiência. Atendo projetos residenciais e comerciais com foco em durabilidade e acabamento impecável.</p>
+        <ul class="list" role="list">
+          <li><span class="dot"></span>Atendimento em domicílio e medições no local</li>
+          <li><span class="dot"></span>Materiais certificados (MDF/MDP) e ferragens premium</li>
+          <li><span class="dot"></span>Entrega dentro do prazo e garantia de 1 ano</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="container">
+        <h2>Serviços</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Cozinhas Planejadas</h3>
+            <p>Layout eficiente, otimização de espaço e acabamentos resistentes à umidade.</p>
+          </article>
+          <article class="card">
+            <h3>Quartos &amp; Closets</h3>
+            <p>Guarda-roupas, painéis, cabeceiras e closets sob medida.</p>
+          </article>
+          <article class="card">
+            <h3>Home Office</h3>
+            <p>Mesas, nichos, estantes e painéis para produtividade e ergonomia.</p>
+          </article>
+          <article class="card">
+            <h3>Comercial</h3>
+            <p>Balcões, expositores e displays para lojas e escritórios.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beneficios">
+      <div class="container">
+        <h2>Vantagens &amp; benefícios</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Projeto sob medida</h3><p>Planejamento 100% personalizado para seu espaço.</p>
+          </div>
+          <div class="card">
+            <h3>Preço transparente</h3><p>Orçamento detalhado sem surpresas.</p>
+          </div>
+          <div class="card">
+            <h3>Materiais premium</h3><p>Acabamentos e ferragens de alta durabilidade.</p>
+          </div>
+          <div class="card">
+            <h3>Pós-obra garantido</h3><p>Assistência e ajustes inclusos por 90 dias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <h2>Portfólio</h2>
+        <div class="gallery" aria-label="Galeria de projetos">
+          <div class="shot" role="img" aria-label="Cozinha planejada — laca branca"></div>
+          <div class="shot" role="img" aria-label="Home office — madeira"></div>
+          <div class="shot" role="img" aria-label="Closet — portas de correr"></div>
+          <div class="shot" role="img" aria-label="Balcão comercial — MDF amadeirado "></div>
+          <div class="shot" role="img" aria-label="Painel para TV — ripado"></div>
+          <div class="shot" role="img" aria-label="Estante — nichos variados"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="depoimentos">
+      <div class="container">
+        <h2>Depoimentos</h2>
+        <div class="testimonials">
+          <blockquote class="quote">
+            <p>“Entrega impecável e dentro do prazo. A cozinha ficou perfeita!”</p>
+            <div class="who">— Carla M., Moema/SP</div>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Excelente acabamento. Meu home office ficou funcional e lindo.”</p>
+            <div class="who">— Diego R., Belenzinho/SP</div>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“Ótimo atendimento e pós-obra. Recomendo.”</p>
+            <div class="who">— Fernanda A., Guarulhos/SP</div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container form">
+        <div class="copy">
+          <h2>Solicite um orçamento</h2>
+          <p>Preencha o formulário ao lado. Retorno em até 24h úteis via WhatsApp ou e‑mail.</p>
+          <ul class="list">
+            <li><span class="dot"></span>Atendimento: seg–sáb, 8h–18h</li>
+            <li><span class="dot"></span>Região: Grande São Paulo</li>
+            <li><span class="dot"></span>Formas de pagamento: Pix, cartão, boleto</li>
+          </ul>
+        </div>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+          </div>
+          <div class="field">
+            <label for="email">E‑mail</label>
+            <input id="email" name="email" type="email" placeholder="voce@email.com" required />
+          </div>
+          <div class="field">
+            <label for="telefone">Telefone <small>(WhatsApp)</small></label>
+            <input id="telefone" name="telefone" type="tel" placeholder="(11) 99999-9999" inputmode="tel" />
+          </div>
+          <div class="field">
+            <label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico" required>
+              <option value="">Selecione…</option>
+              <option>Cozinha planejada</option>
+              <option>Quarto/Closet</option>
+              <option>Home office</option>
+              <option>Comercial</option>
+              <option>Outros</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Descreva seu projeto…"></textarea>
+          </div>
+          <button class="btn" type="submit">Enviar pedido</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <h2>Pronto para transformar seu espaço?</h2>
+        <p class="muted">Clique no botão abaixo e receba um orçamento personalizado.</p>
+        <a href="#contato" class="btn">Quero um orçamento</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="logo">Marcenaria<span style="color:var(--brand)">Pro</span></div>
+        <div>© 2025 João Carvalho — MEI • CNPJ 00.000.000/0001-00</div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a class="badge" href="#contato" aria-label="Contato">Contato</a>
+        <a class="badge" href="#portfolio" aria-label="Portfólio">Portfólio</a>
+        <a class="badge" href="#depoimentos" aria-label="Depoimentos">Depoimentos</a>
+      </div>
+    </div>
+  </footer>
